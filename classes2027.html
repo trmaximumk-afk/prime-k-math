@@ -426,6 +426,25 @@ body.p-apply .fixed .a1{flex:1}
   .aph h2{font-size:36px}
 }
 @media (max-width:380px){.tab{font-size:13px}.hero h1{font-size:27px}.ph h2{font-size:27px}}
+
+/* 인문논술반 영상(누르면 재생) */
+.vbox{margin:14px 0 2px}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;border-radius:16px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font-family:inherit;background:radial-gradient(110% 90% at 88% 12%,rgba(187,167,246,.38),transparent 62%),linear-gradient(140deg,#2b2160 0%,#0d1b2e 100%)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.vid .vcap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.vid .vcap small{display:block;font-size:12.5px;font-weight:800;color:var(--n3);letter-spacing:.3px}
+.vid .vcap b{display:block;font-size:18px;font-weight:900;line-height:1.35;letter-spacing:-.4px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.vid .vplay{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--n1);display:flex;align-items:center;justify-content:center;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vid .vplay svg{width:28px;height:28px;margin-left:3px}
+.vid:focus-visible{outline:3px solid #9ec5ff;outline-offset:2px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vnote{font-size:13.5px;color:var(--ink2);margin-top:7px}
+@media (min-width:720px){.vid .vcap b{font-size:22px}.vid .vplay{width:72px;height:72px}}
+/* 신청서: 인문논술반 함께 듣기 */
+.pc[hidden],.combo[hidden],.apdone [hidden]{display:none!important}
+.pc.sub{margin-left:22px}
+.pc.sub .box{border-style:dashed}
+.combo{font-size:14px;font-weight:800;color:var(--n1);background:var(--nbg);border:1px solid var(--nline);border-radius:12px;padding:10px 14px}
 </style>
 </head>
 <body>
@@ -467,9 +486,9 @@ body.p-apply .fixed .a1{flex:1}
     <a class="door dn" href="#nonsul"><svg class="motif" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 156l12-42 84-84 30 30-84 84z"/><path d="M126 44l30 30M56 114l30 30M24 184h152"/></svg>
       <div class="no">CLASS 02</div><span class="badge">모집 중</span>
       <span class="who">예비고3</span>
-      <b>인문논술반<small>논술 + 수능 수학</small></b>
-      <ul><li>토 오후 1~4시 논술 · 목 저녁 7시 수학</li><li>월 45만 원</li></ul>
-      <span class="mm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>일요일 미니모의고사 포함</span>
+      <b>인문논술반<small>토요일 인문논술</small></b>
+      <ul><li>토 오후 1~4시 인문논술</li><li>월 28만 원</li></ul>
+      <span class="mm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>미니모의고사 함께 월 45만 원</span>
       <span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="door db" href="#go2"><svg class="motif" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 100h184M24 24v152"/><path d="M24 100c18-62 38-62 56 0s38 62 56 0 30-56 48-34"/></svg>
       <div class="no">CLASS 03</div><span class="badge">모집 중</span>
@@ -569,9 +588,9 @@ body.p-apply .fixed .a1{flex:1}
       <div class="sh"><span class="n">04</span><h3>수강료</h3></div>
       <div class="tw"><table class="price"><thead><tr><th>클래스</th><th>구성</th><th style="text-align:right">수강료</th></tr></thead><tbody>
         <tr><th>정시대비반<br><small>고3 수능대비반</small></th><td>목 19시 수학 수업(대수·미적분Ⅰ·확률과 통계 회독) + 일요일 미니모의고사</td><td class="num"><span class="big">월 39만 원</span></td></tr>
-        <tr><th>인문논술반</th><td>토 13~16시 인문논술 + 목 19시 고3 수학 수능대비반 + 일요일 미니모의고사</td><td class="num">월 45만 원</td></tr>
+        <tr><th>정시대비반<br><small>+ 인문논술반</small></th><td>정시대비반(목 19시 수학 + 일요일 미니모의고사) + 토 13~16시 인문논술</td><td class="num">월 52만 원</td></tr>
       </tbody></table></div>
-      <ul class="note"><li>두 반 모두 일요일 미니모의고사가 수강료에 들어 있습니다.</li><li>논술 전형을 생각한다면 <a href="#nonsul">인문논술반 안내</a>도 함께 보세요.</li></ul>
+      <ul class="note"><li>정시대비반은 일요일 미니모의고사가 수강료에 들어 있습니다.</li><li>인문논술반을 함께 들으면 두 반 합쳐 월 52만 원입니다.</li><li>논술 전형을 생각한다면 <a href="#nonsul">인문논술반 안내</a>도 함께 보세요.</li></ul>
     </div>
 
     <div class="sec" id="js-faq">
@@ -607,26 +626,30 @@ body.p-apply .fixed .a1{flex:1}
   <div class="ph"><svg class="motif" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 156l12-42 84-84 30 30-84 84z"/><path d="M126 44l30 30M56 114l30 30M24 184h152"/></svg><div class="wrap">
     <div class="no">CLASS 02 · 예비고3 · 2028학년도 논술</div>
     <h2>논술만 준비하면<br><em>수능최저</em>에서 막힙니다</h2>
-    <p>프라임K수학 인문논술반은 인문논술과 수능 수학을 한 반에서 같이 준비합니다. 토요일에는 논술, 목요일 저녁에는 수능 수학, 일요일에는 미니모의고사로 최저 과목을 점검합니다.</p>
-    <span class="dday">토 <b>오후 1~4시</b> 논술 · 목 <b>저녁 7시</b> 수학 · 일요일 모의고사</span>
+    <p>프라임K수학 인문논술반은 매주 토요일 오후에 인문논술을 수업합니다. 최저까지 같이 준비하려면 일요일 미니모의고사나 정시대비반을 더해 들을 수 있습니다.</p>
+    <span class="dday">매주 토요일 <b>오후 1~4시</b> 인문논술</span>
     <div class="stats">
-      <div class="st"><b>월 45만 원</b><span>인문논술 + 고3 수학 수능대비반</span></div>
+      <div class="st"><b>월 28만 원</b><span>인문논술반 · 토요일 수업</span></div>
       <div class="st"><b>37개 대학</b><span>2028 논술전형 10,760명</span></div>
       <div class="st"><b>22개 대학</b><span>인문논술 기출 자료로 첨삭</span></div>
-      <div class="st"><b>일요일</b><span>미니모의고사 포함</span></div>
+      <div class="st"><b>월 45만 원</b><span>일요일 미니모의고사 함께</span></div>
     </div>
   </div></div>
   <div class="wrap">
     <div class="glance"><div class="gh">한눈에 보기<span class="badge">모집 중</span></div><dl>
       <dt>대상</dt><dd>예비고3 (2028학년도 논술 응시) · 예비고2도 상담</dd>
-      <dt>구성</dt><dd>인문논술 수업 + 고3 수학 수능대비반</dd>
-      <dt>시간</dt><dd>토요일 오후 1시~4시 인문논술 · 목요일 저녁 7시 수학 · 일요일 미니모의고사</dd>
-      <dt>모의고사</dt><dd>일요일 미니모의고사 포함</dd>
+      <dt>구성</dt><dd>토요일 인문논술 수업 · 맥시멈K 인문논술 AI 첨삭 연계</dd>
+      <dt>시간</dt><dd>매주 토요일 오후 1시~4시</dd>
+      <dt>함께 듣기</dt><dd>일요일 미니모의고사 함께 월 45만 원 · 정시대비반 함께 월 52만 원</dd>
       <dt>개강</dt><dd>겨울방학 개강 · 1월에도 상담 후 합류 가능</dd>
-      <dt>수강료</dt><dd><b>월 45만 원</b></dd>
+      <dt>수강료</dt><dd><b>월 28만 원</b></dd>
     </dl></div>
+    <div class="vbox" id="ns-video" data-from="2026-12-16T18:00:00+09:00" hidden>
+      <button type="button" class="vid" data-yt="8-ZeLLk-LcE" data-title="2028 논술 37개 대학 다 뜯어봤더니, 수능최저가 늘었다" aria-label="영상 재생: 2028 논술 37개 대학 다 뜯어봤더니, 수능최저가 늘었다"><img src="https://i.ytimg.com/vi/8-ZeLLk-LcE/hqdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<=120)this.remove()" onerror="this.remove()"><span class="vcap"><small>K선생 · 4분 42초</small><b>2028 논술 37개 대학 다 뜯어봤더니,<br>수능최저가 늘었다</b></span><span class="vplay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span></button>
+      <p class="vnote">2028 논술 37개 대학을 직접 분석한 영상입니다(4분 42초).</p>
+    </div>
   </div>
-  <nav class="subnav"><a href="#ns-why">수능최저 변화</a><a href="#ns-mm">미니모의고사</a><a href="#ns-week">한 주 일정</a><a href="#ns-how">수업 구성</a><a href="#ns-price">수강료</a><a href="#ns-faq">질문</a></nav>
+  <nav class="subnav"><a href="#ns-why">수능최저 변화</a><a href="#ns-mm">미니모의고사</a><a href="#ns-week">한 주 일정</a><a href="#ns-how">수업 구성</a><a href="#ns-ai">AI 첨삭</a><a href="#ns-price">수강료</a><a href="#ns-faq">질문</a></nav>
   <div class="wrap">
     <div class="sec" id="ns-why">
       <div class="sh"><span class="n">01</span><h3>2028 논술, 최저를 새로 건 대학이 늘었습니다</h3></div>
@@ -648,7 +671,7 @@ body.p-apply .fixed .a1{flex:1}
 
     <div class="sec" id="ns-mm">
       <div class="sh"><span class="n">02</span><h3>최저 과목은 일요일 미니모의고사로 점검합니다</h3></div>
-      <p class="lead">국어·수학·영어·한국사·탐구(통합사회1·2, 통합과학1·2)를 수능 순서와 시간 그대로 봅니다. <b>인문논술반은 일요일 미니모의고사가 포함</b>되어 있습니다.</p>
+      <p class="lead">국어·수학·영어·한국사·탐구(통합사회1·2, 통합과학1·2)를 수능 순서와 시간 그대로 봅니다. <b>인문논술반에 일요일 미니모의고사를 더하면 월 45만 원</b>입니다.</p>
       <ol class="flowx big f4">
         <li><div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><small>시험</small><b>일요일 10:15, 수능 순서 그대로<span>국어 → 수학 → 영어 → 한국사·탐구(통합사회1·2, 통합과학1·2). 강의실 시계가 수능 방송 음원으로 예비령·본령·종료령을 틉니다.</span></b></li>
         <li><div class="fi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><small>채점</small><b>찍어서 바로 채점<span>OMR 답안지를 휴대폰으로 찍으면 학생앱이 과목별 점수와 문항별 ○✕를 보여 줍니다.</span></b></li>
@@ -662,12 +685,13 @@ body.p-apply .fixed .a1{flex:1}
 
     <div class="sec" id="ns-week">
       <div class="sh"><span class="n">03</span><h3>한 주는 이렇게 돌아갑니다</h3></div>
+      <p class="lead">토요일 인문논술이 기본입니다. 일요일 미니모의고사와 목요일 정시대비반 수업은 골라서 더합니다.</p>
       <div class="day">
         <div class="dr e"><span class="tm">토 13:00~16:00</span><b>인문논술 수업<small>대학별 기출 분석 · 답안 작성 · 첨삭</small><span class="bar"></span></b><span class="du">3시간</span></div>
-        <div class="dr g"><span class="tm">일 10:15~15:04</span><b>미니모의고사<small>국어 → 수학 → 영어 → 한국사·탐구</small><span class="bar"></span></b><span class="du">시험</span></div>
+        <div class="dr g"><span class="tm">일 10:15~15:04</span><b>미니모의고사<small>함께 들을 때 · 국어 → 수학 → 영어 → 한국사·탐구</small><span class="bar"></span></b><span class="du">시험</span></div>
         <div class="dr v"><span class="tm">일 15:10</span><b>해설 영상 공개<small>과목별 7편, 수강생만 볼 수 있게 공개</small></b><span class="du">해설</span></div>
         <div class="dr a"><span class="tm">일 15:20~16:20</span><b>채점 및 오답풀이<small>해설지로 틀린 문제를 그날 정리</small><span class="bar"></span></b><span class="du">오답</span></div>
-        <div class="dr m"><span class="tm">목 19:00</span><b>고3 수학 수능대비반<small>대수 · 미적분Ⅰ · 확률과 통계</small><span class="bar"></span></b><span class="du">수학</span></div>
+        <div class="dr m"><span class="tm">목 19:00</span><b>정시대비반 수학 수업<small>함께 들을 때 · 대수 · 미적분Ⅰ · 확률과 통계</small><span class="bar"></span></b><span class="du">수학</span></div>
       </div>
     </div>
 
@@ -677,31 +701,44 @@ body.p-apply .fixed .a1{flex:1}
         <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><div><small>분석</small><b>대학별 기출 분석</b><p>원장이 구축한 22개 대학 인문논술 기출 자료로 대학별 기출을 분석합니다.</p></div></div>
         <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><div><small>작성</small><b>답안 작성</b><p>기출 문제로 답안을 직접 써 봅니다.</p></div></div>
         <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg></div><div><small>첨삭</small><b>K선생 첨삭</b><p>쓴 답안은 K선생(김범수 원장)이 첨삭합니다.</p></div></div>
-        <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><small>수능</small><b>고3 수학 수능대비반</b><p>대수·미적분Ⅰ·확률과 통계를 회독으로 준비합니다. 수강료에 들어 있습니다.</p></div></div>
+        <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><small>함께 듣기</small><b>정시대비반</b><p>목요일 저녁 7시 수학 수업(대수·미적분Ⅰ·확률과 통계 회독)과 일요일 미니모의고사. 인문논술반과 함께 월 52만 원입니다.</p></div></div>
       </div>
     </div>
 
+    <div class="sec" id="ns-ai">
+      <div class="sh"><span class="n">05</span><h3>수업 밖에서도: 22개 대학 기출 답안 AI 첨삭</h3></div>
+      <p class="lead">인문논술반은 <b>맥시멈K 인문논술 AI 첨삭</b>과 연계해 진행합니다. 토요일 수업에서 쓴 답안은 K선생(김범수 원장)이 첨삭하고, 수업 밖에서는 이 사이트로 기출 답안을 더 써 봅니다.</p>
+      <div class="pts two">
+        <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><div><small>기출 문제지</small><b>22개 대학 317세트</b><p>대학별 기출 문제지를 PDF로 받아 실제 시험처럼 풉니다.</p></div></div>
+        <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><small>사진 첨삭</small><b>답안을 사진으로 올리면</b><p>채점·첨삭과 AI 재검토를 거친 결과가 하루 4번(7:00 · 12:00 · 18:00 · 22:30) 나옵니다.</p></div></div>
+        <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><small>꾸준히</small><b>하루 3세트까지</b><p>수업이 없는 날에도 답안을 써 볼 수 있습니다. 계정은 맥시멈K 세특검색기와 같습니다.</p></div></div>
+        <div class="pt"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg></div><div><small>수업 답안</small><b>K선생 첨삭</b><p>토요일 수업에서 쓴 답안은 K선생이 직접 첨삭합니다.</p></div></div>
+      </div>
+      <a class="mkgo" href="https://maximumk.co.kr/nonsul/about" target="_blank" rel="noopener"><span class="pn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><small>maximumk.co.kr · 새 창으로 열림</small><b>맥시멈K 인문논술 AI 첨삭 보기</b></div><span class="ar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+
     <div class="sec" id="ns-price">
-      <div class="sh"><span class="n">05</span><h3>수강료</h3></div>
+      <div class="sh"><span class="n">06</span><h3>수강료 · 세 가지 방법</h3></div>
       <div class="tw"><table class="price"><thead><tr><th>클래스</th><th>구성</th><th style="text-align:right">수강료</th></tr></thead><tbody>
-        <tr><th>인문논술반</th><td>토 13~16시 인문논술 + 목 19시 고3 수학 수능대비반 + 일요일 미니모의고사</td><td class="num"><span class="big">월 45만 원</span></td></tr>
-        <tr><th>정시대비반<br><small>고3 수능대비반</small></th><td>목 19시 수학 수업 + 일요일 미니모의고사</td><td class="num">월 39만 원</td></tr>
+        <tr><th>인문논술반</th><td>토 13~16시 인문논술</td><td class="num"><span class="big">월 28만 원</span></td></tr>
+        <tr><th>인문논술반<br><small>+ 미니모의고사</small></th><td>토 13~16시 인문논술 + 일요일 미니모의고사</td><td class="num">월 45만 원</td></tr>
+        <tr><th>인문논술반<br><small>+ 정시대비반</small></th><td>토 13~16시 인문논술 + 정시대비반(목 19시 수학 수업 + 일요일 미니모의고사)</td><td class="num">월 52만 원</td></tr>
       </tbody></table></div>
-      <ul class="note"><li>인문논술반 월 45만 원은 인문논술 수업과 고3 수학 수능대비반을 합친 가격입니다.</li></ul>
+      <ul class="note"><li>정시대비반(고3 수능대비반)만 들으면 월 39만 원이고, 일요일 미니모의고사가 들어 있습니다.</li></ul>
     </div>
 
     <div class="sec" id="ns-faq">
-      <div class="sh"><span class="n">06</span><h3>자주 묻는 질문</h3></div>
+      <div class="sh"><span class="n">07</span><h3>자주 묻는 질문</h3></div>
       <div class="faq">
-        <details><summary>수학 수업은 따로 등록해야 하나요?</summary><p>아니요. 인문논술반 수강료(월 45만 원)에 고3 수학 수능대비반이 들어 있습니다.</p></details>
+        <details><summary>모의고사나 수학 수업도 같이 들을 수 있나요?</summary><p>네. 인문논술반(월 28만 원)에 일요일 미니모의고사를 더하면 월 45만 원, 정시대비반(목요일 저녁 7시 수학 수업과 일요일 미니모의고사)을 더하면 월 52만 원입니다.</p></details>
         <details><summary>일요일 모의고사는 어떤 시험인가요?</summary><p>맥시멈K스터디 미니모의고사입니다. 국어·수학·영어·한국사·탐구(통합사회1·2, 통합과학1·2)를 수능 순서로 보고, 그날 15:10에 해설 영상이 올라옵니다.</p></details>
-        <details><summary>첨삭은 어떤 자료로 하나요?</summary><p>원장이 구축한 22개 대학 인문논술 기출 자료를 바탕으로 합니다.</p></details>
+        <details><summary>첨삭은 어떤 자료로 하나요?</summary><p>원장이 구축한 22개 대학 인문논술 기출 자료를 바탕으로 합니다. 수업 밖에서는 맥시멈K 인문논술 AI 첨삭으로 기출 답안을 더 써 볼 수 있습니다.</p></details>
         <details><summary>예비고2도 들을 수 있나요?</summary><p>2028학년도 논술에 응시하는 예비고3이 중심이고, 예비고2도 상담합니다.</p></details>
       </div>
     </div>
 
     <div class="sec" id="ns-step">
-      <div class="sh"><span class="n">07</span><h3>신청 절차</h3></div>
+      <div class="sh"><span class="n">08</span><h3>신청 절차</h3></div>
       <ol class="steps">
         <li><div><b>신청서 또는 전화</b><span>신청서를 보내면 문자 앱에 내용이 채워집니다.</span></div></li>
         <li><div><b>무료 진단 상담</b><span>틀린 문제를 개념·계산 실수·시간 부족으로 나눠 지금 상태를 봅니다.</span></div></li>
@@ -1154,10 +1191,10 @@ body.p-apply .fixed .a1{flex:1}
     <div class="sec" id="sys-who">
       <div class="sh"><span class="n">07</span><h3>누가 보나요</h3></div>
       <div class="pts two">
-        <a class="pt" href="#nonsul" style="text-decoration:none"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><div><small>인문논술반</small><b>일요일 미니모의고사 포함</b><p>토요일 인문논술, 일요일 미니모의고사로 최저 과목을 점검합니다. 월 45만 원.</p></div></a>
+        <a class="pt" href="#nonsul" style="text-decoration:none"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><div><small>인문논술반</small><b>미니모의고사 함께 월 45만 원</b><p>토요일 인문논술에 일요일 미니모의고사를 더해 최저 과목을 점검합니다.</p></div></a>
         <a class="pt" href="#jeongsi" style="text-decoration:none"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><div><small>정시대비반 · 고3 수능대비반</small><b>일요일 미니모의고사 포함</b><p>목요일 저녁 7시 수학 수업과 세 과목 회독. 월 39만 원.</p></div></a>
       </div>
-      <ul class="note"><li>미니모의고사는 정시대비반·인문논술반 수강료에 들어 있습니다.</li></ul>
+      <ul class="note"><li>미니모의고사는 정시대비반 수강료(월 39만 원)에 들어 있고, 인문논술반은 함께 들으면 월 45만 원입니다.</li></ul>
     </div>
 
     <div class="cta"><small>미니모의고사 문의</small><b>1회는 1월 3일 일요일입니다</b><p>상담 · 010-6408-7421</p>
@@ -1170,7 +1207,7 @@ body.p-apply .fixed .a1{flex:1}
   <div class="aph"><div class="wrap">
     <div class="k">APPLICATION</div>
     <h2>2027 겨울 클래스 신청서</h2>
-    <p>다 쓰고 보내기를 누르면 휴대폰 문자 앱이 열리고, 적은 내용이 010-6408-7421로 보낼 문자에 채워집니다. <b style="color:#f5c451">문자 앱에서 보내기를 눌러야 신청이 전달됩니다.</b></p>
+    <p>다 쓰고 보내기를 누르면 신청서가 바로 접수되고, 원장이 확인해 학부모 연락처로 상담 연락을 드립니다. <b style="color:#f5c451">접수가 안 될 때는 문자 앱이 열립니다. 그때는 문자 앱에서 보내기를 눌러 주세요.</b></p>
   </div></div>
   <div class="wrap">
     <form class="apf" id="apForm" novalidate>
@@ -1178,7 +1215,9 @@ body.p-apply .fixed .a1{flex:1}
         <div class="fh"><span class="n">1</span><b>클래스 고르기</b><small>여러 개 골라도 됩니다</small></div>
         <div class="pgrid" id="apProg">
           <label class="pc pj"><input type="checkbox" id="cJ" value="정시대비반(고3 수능대비반)"><span class="box"><small>예비고3 · 고3 수능대비반</small><b>정시대비반</b><span>월 39만 원 · 목 19시 · 일요일 모의고사</span></span></label>
-          <label class="pc pn"><input type="checkbox" id="cN" value="인문논술반"><span class="box"><small>예비고3 · 논술 + 수능 수학</small><b>인문논술반</b><span>월 45만 원 · 토 13~16시 · 목 19시 · 일요일 모의고사</span></span></label>
+          <label class="pc pn"><input type="checkbox" id="cN" value="인문논술반"><span class="box"><small>예비고3 · 토요일 인문논술</small><b>인문논술반</b><span>월 28만 원 · 토 13~16시</span></span></label>
+          <label class="pc pn sub" id="cNMwrap" hidden><input type="checkbox" id="cNM" value="일요일 미니모의고사 함께(인문논술반)"><span class="box"><small>인문논술반과 함께</small><b>일요일 미니모의고사 함께</b><span>인문논술반 + 미니모의고사 월 45만 원</span></span></label>
+          <p class="combo" id="apCombo" hidden></p>
           <label class="pc pb"><input type="checkbox" id="cB" value="고2 정규반(대수·확률과 통계)"><span class="box"><small>예비고2</small><b>고2 정규반</b><span>월 36만 원 · 대수 · 확률과 통계</span></span></label>
           <label class="pc pg"><input type="checkbox" id="cG" value="고1 공통수학1·2 정복하기"><span class="box"><small>예비고1</small><b>고1 공통수학1·2</b><span>월 36만 원 · 공통수학1 · 공통수학2</span></span></label>
         </div>
@@ -1220,20 +1259,20 @@ body.p-apply .fixed .a1{flex:1}
           <li>수집 항목: 학생 이름 · 학년 · 학교 · 연락처(선택), 학부모 성함(선택) · 연락처, 통화 편한 시간, 문의 내용</li>
           <li>이용 목적: 2027 겨울 클래스 상담 · 반 배정 · 등록 안내</li>
           <li>보관 기간: 2027년 3월 31일까지 보관한 뒤 파기합니다.</li>
-          <li>이 신청서는 휴대폰 문자로 전달되며, 이 페이지에는 저장되지 않습니다.</li>
+          <li>신청 내용은 프라임K수학 신청 관리 화면에 저장되어 원장만 확인합니다. 접수가 안 될 때는 휴대폰 문자로 전달됩니다.</li>
           <li>동의하지 않을 수 있으며, 이 경우 전화(010-6408-7421)로 신청할 수 있습니다.</li>
         </ul></details>
       </div>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="apErr" role="alert"></p>
-      <button class="send" id="apSend" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>문자로 신청 보내기</span></button>
-      <p class="fnote">문자 앱이 열리지 않으면 010-6408-7421로 전화 주세요.</p>
+      <button class="send" id="apSend" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span>신청서 보내기</span></button>
+      <p class="fnote">보내기가 되지 않으면 010-6408-7421로 전화 주세요.</p>
     </form>
 
     <div class="apdone" id="apDone" hidden>
       <div class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
-      <span class="t">문자 앱을 열었습니다</span>
-      <p>문자 앱에서 <b>보내기</b>를 눌러야 신청이 전달됩니다. 문자 앱이 열리지 않았다면 아래 버튼을 눌러 주세요.</p>
+      <span class="t" id="dnTitle">문자 앱을 열었습니다</span>
+      <p id="dnText">문자 앱에서 <b>보내기</b>를 눌러야 신청이 전달됩니다. 문자 앱이 열리지 않았다면 아래 버튼을 눌러 주세요.</p>
       <dl id="dnSum"></dl>
       <pre id="dnMsg"></pre>
       <div class="row2"><a class="main" id="dnSms" href="sms:01064087421"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>문자 앱 다시 열기</a><a class="sub" href="tel:01064087421"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화하기</a><button type="button" id="apAgain">내용 고치기</button></div>
@@ -1259,17 +1298,34 @@ body.p-apply .fixed .a1{flex:1}
   var PRICE = { jeongsi: ['#js-price', '수강료 보기'], nonsul: ['#ns-price', '수강료 보기'], go2: ['#g2-price', '수강료 보기'], go1: ['#g1-price', '수강료 보기'], system: ['#sys-cal', '18회 일정'] };
   // 유입 경로(diagnosis.html과 같은 표 + 홈페이지)
   var SRCMAP = { home: '홈페이지', blog: '블로그·검색', daangn: '당근', daangn_ad: '당근(광고)', daangn_news: '당근(소식)', daangn_profile: '당근(프로필)', referral_card: '지인 소개', naver_place: '네이버 플레이스', place: '네이버 플레이스', youtube: '유튜브' };
+  function srcCode() { try { var q = new URLSearchParams(location.search); return (q.get('utm_source') || q.get('src') || 'web').slice(0, 40); } catch (e) { return 'web'; } }
   function srcName() {
     var u = '';
     try { var q = new URLSearchParams(location.search); u = (q.get('utm_source') || q.get('src') || '').slice(0, 40); } catch (e) {}
     return u ? (SRCMAP[u] || u) : '직접 방문';
   }
 
-  // ── 신청서: 보내기를 누르면 문자 앱에 내용이 채워져 열림(저장 DB 없음) ──
+  // ── 신청서: 보내기를 누르면 온빛 Supabase(primek_class_apply)에 저장. 저장이 안 되면 문자 앱으로 보냄 ──
+  // 주소·키는 winter.html 참가신청서와 같은 공개(anon) 키. 표는 RLS로 막혀 있고 함수로만 넣음(db/class_apply.sql)
+  var SB_URL = 'https://szyexqqofdtlfgeuvsub.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eWV4cXFvZmR0bGZnZXV2c3ViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMjQyMzMsImV4cCI6MjA5NzcwMDIzM30.iTz8HPo-qEGSKRQHQObkKeu5OuveJtldzKtciqxpZTI';
   var form = document.getElementById('apForm');
-  var boxes = ['cJ', 'cN', 'cB', 'cG'].map(function (id) { return document.getElementById(id); });
-  function preselect(id) { var el = document.getElementById(id); if (el && !el.checked) { el.checked = true; document.getElementById('apProg').classList.remove('bad'); } }
-  boxes.forEach(function (b) { b.addEventListener('change', function () { document.getElementById('apProg').classList.remove('bad'); }); });
+  var boxes = ['cJ', 'cN', 'cNM', 'cB', 'cG'].map(function (id) { return document.getElementById(id); });
+  // 표에 저장하는 값(db/class_apply.sql의 classes 허용 값과 같아야 함)
+  var DBV = { cJ: '정시대비반', cN: '인문논술반', cNM: '인문논술반+미니모의고사', cB: '고2 정규반', cG: '고1 공통수학1·2' };
+  var cJ = document.getElementById('cJ'), cN = document.getElementById('cN'), cNM = document.getElementById('cNM');
+  // 인문논술반: 단독 월 28만 원 · 일요일 미니모의고사 함께 월 45만 원 · 정시대비반 함께 월 52만 원(12/16 원장)
+  function syncCombo() {
+    var showNM = cN.checked && !cJ.checked;
+    document.getElementById('cNMwrap').hidden = !showNM;
+    if (!showNM) cNM.checked = false;
+    var t = '';
+    if (cN.checked && cJ.checked) t = '정시대비반 + 인문논술반: 월 52만 원(일요일 미니모의고사 포함)';
+    else if (cN.checked && cNM.checked) t = '인문논술반 + 일요일 미니모의고사: 월 45만 원';
+    else if (cN.checked) t = '인문논술반만: 월 28만 원. 일요일 미니모의고사를 더하면 월 45만 원입니다.';
+    var c = document.getElementById('apCombo'); c.textContent = t; c.hidden = !t;
+  }
+  function preselect(id) { var el = document.getElementById(id); if (el && !el.checked) { el.checked = true; document.getElementById('apProg').classList.remove('bad'); } syncCombo(); }
+  boxes.forEach(function (b) { b.addEventListener('change', function () { document.getElementById('apProg').classList.remove('bad'); syncCombo(); }); });
   function val(n) { var el = form.elements[n]; if (!el) return ''; if (el.length && !el.tagName) { for (var i = 0; i < el.length; i++) if (el[i].checked) return el[i].value; return ''; } return (el.value || '').trim(); }
   function digits(v) { return v.replace(/[^0-9]/g, ''); }
   function fmt(v) { v = digits(v); return v.length === 11 ? v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7) : v.length === 10 ? v.slice(0, 3) + '-' + v.slice(3, 6) + '-' + v.slice(6) : v; }
@@ -1295,8 +1351,10 @@ body.p-apply .fixed .a1{flex:1}
     if (!ph.test(d.parent_phone)) return fail('학부모 연락처를 다시 확인해 주세요.', document.getElementById('fPphone'));
     if (!document.getElementById('apConsent').checked) return fail('개인정보 수집 · 이용에 동의해 주세요.', document.getElementById('fAgree'));
     if (form.elements.website.value) return false;
+    var combo = cN.checked && cJ.checked ? '정시대비반 + 인문논술반(월 52만 원)' : cN.checked && cNM.checked ? '인문논술반 + 일요일 미니모의고사(월 45만 원)' : '';
     var lines = ['[2027 겨울 클래스 신청] ' + prog.join(', '),
       '학생: ' + d.student_name + ' / ' + d.grade + ' / ' + d.school];
+    if (combo) lines.splice(1, 0, '수강 구성: ' + combo);
     if (d.student_phone) lines.push('학생 연락처: ' + fmt(d.student_phone));
     lines.push('재원 여부: ' + (d.relation === '재원생' ? '재원생' : '처음'));
     lines.push('학부모: ' + (d.parent_name ? d.parent_name + ' / ' : '') + fmt(d.parent_phone));
@@ -1309,13 +1367,46 @@ body.p-apply .fixed .a1{flex:1}
       .map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
     document.getElementById('dnMsg').textContent = body;
     document.getElementById('dnSms').href = href;
-    form.hidden = true; document.getElementById('apDone').hidden = false;
-    go('apply', true);
-    window.__smsHref = href;
-    location.href = href;
+    var p = { classes: boxes.filter(function (b) { return b.checked; }).map(function (b) { return DBV[b.id]; }), student_name: d.student_name, grade: d.grade, school: d.school,
+      student_phone: d.student_phone, relation: d.relation, parent_name: d.parent_name, parent_phone: d.parent_phone, contact_time: d.contact_time, question: d.question, consent: true, source: srcCode() };
+    var sendBtn = document.getElementById('apSend'), settled = false;
+    sendBtn.disabled = true; sendBtn.lastChild.textContent = '보내는 중…';
+    function finish(mode, updated) {
+      if (settled) return; settled = true; clearTimeout(timer);
+      sendBtn.disabled = false; sendBtn.lastChild.textContent = '신청서 보내기';
+      var db = mode === 'db';
+      document.getElementById('dnTitle').textContent = db ? (updated ? '신청서를 새 내용으로 바꿨습니다' : '신청서가 접수되었습니다') : '문자 앱을 열었습니다';
+      document.getElementById('dnText').innerHTML = db ? '원장이 확인하고 학부모 연락처로 상담 연락을 드립니다. 급하시면 010-6408-7421로 전화 주세요.' : '문자 앱에서 <b>보내기</b>를 눌러야 신청이 전달됩니다. 문자 앱이 열리지 않았다면 아래 버튼을 눌러 주세요.';
+      document.getElementById('dnMsg').hidden = db; document.getElementById('dnSms').hidden = db;
+      form.hidden = true; document.getElementById('apDone').hidden = false;
+      go('apply', true);
+      window.__applyMode = mode; window.__smsHref = href;
+      if (!db) location.href = href;
+    }
+    // 10초 안에 저장 답이 없거나, 저장이 안 되면(함수 없음·오류·인터넷 끊김) 문자 앱으로
+    var timer = setTimeout(function () { finish('sms'); }, 10000);
+    fetch(SB_URL + '/rest/v1/rpc/primek_class_apply', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: p }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r && r.ok) finish('db', r.updated); else finish('sms'); })
+      .catch(function () { finish('sms'); });
     return false;
   });
   document.getElementById('apAgain').addEventListener('click', function () { form.hidden = false; document.getElementById('apDone').hidden = true; go('apply', true); });
+
+  // ── 인문논술반 영상: 공개 시각(data-from) 뒤에만 보이고, 누르면 그 자리에서 재생 ──
+  var vb = document.getElementById('ns-video');
+  if (vb && Date.now() >= Date.parse(vb.getAttribute('data-from'))) vb.hidden = false;
+  document.querySelectorAll('button.vid[data-yt]').forEach(function (v) {
+    v.addEventListener('click', function () {
+      var w = document.createElement('div'), f = document.createElement('iframe');
+      w.className = 'vid';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?rel=0&autoplay=1&playsinline=1';
+      f.title = v.getAttribute('data-title');
+      f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      f.setAttribute('allowfullscreen', '');
+      w.appendChild(f); v.parentNode.replaceChild(w, v);
+    });
+  });
 
   // ── 탭: 한 번에 한 클래스만 보이기 ──
   var ids = ['jeongsi', 'nonsul', 'go2', 'go1', 'system', 'apply'], panels = {};

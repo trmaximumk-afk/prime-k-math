@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>겨울특강 신청 확인 | 프라임K수학</title>
 <!-- 2027 겨울특강(통합과학1·2 + 맥시멈K 미라클 7) 참가신청서 관리자 페이지 (원장님 전용).
+     2026-12-16: 아래에 "2027 겨울 클래스 신청"(classes2027.html, 표 primek_class_applications, 같은 원장 키) 칸을 붙임. 함수가 없으면 그 칸은 숨김.
      2026-11-17 원장 "프라임K수학 대시보드에 신청서 페이지 말고 신청서 관리자 페이지가 연동되게".
      설명회 관리자(seminar-check.html)와 같은 모양. 데이터 = 온빛 Supabase primek_winter_applications (RPC만, 확인 키 필요).
      확인 키는 교적 대시보드와 같은 저장 이름(winter_admin_key)을 써서, 같은 기기에서 대시보드에 키를 넣어 두었으면 바로 열린다. -->
@@ -120,6 +121,12 @@
 
     <div id="list"></div>
 
+    <div id="clsWrap" style="display:none;margin-top:26px">
+      <div class="bar" style="margin-top:0"><h1 style="font-size:17px">2027 겨울 클래스 신청</h1><span class="sp"></span><span class="upd" id="clsCnt"></span></div>
+      <div class="upd" style="margin-top:-4px">정시대비반 · 인문논술반 · 고2 정규반 · 고1 공통수학1·2 (classes2027.html 신청서)</div>
+      <div id="clsList"></div>
+    </div>
+
     <div class="box links">
       <h2>학부모님께 보내는 신청서 주소</h2>
       <div class="ln"><span>통합과학 미리 선택</span><button class="ghost" data-copy="https://trmaximumk-afk.github.io/prime-k-math/winter.html#apply-sci">복사</button></div>
@@ -185,6 +192,7 @@
       if(quiet && !first && now>before) toast('새 신청 '+(now-before)+'건이 들어왔습니다');
       document.title=(now?'('+now+') ':'')+'겨울특강 신청 확인 | 프라임K수학';
       render();
+      loadCls(quiet);
     }).catch(function(){ if(!quiet) toast('인터넷 연결을 확인해 주세요'); });
   }
   $('reload').addEventListener('click',function(){ load().then(function(){ toast('최신 목록입니다'); }); });
@@ -274,6 +282,68 @@
       else toast('저장하지 못했습니다 ('+((res&&res.error)||'오류')+')');
     }).catch(function(){ BUSY=false; toast('인터넷 연결을 확인해 주세요'); });
   }
+
+
+  // ── 2027 겨울 클래스 신청(classes2027.html#apply) · 같은 원장 키 · 표 primek_class_applications ──
+  // 함수가 아직 없거나(적용 전) 오류면 이 칸을 숨김. 겨울특강 목록과 따로 그림.
+  var CROWS=[], CLS_ST=['새 신청','연락함','등록','취소'];
+  var CLS_SHORT={'정시대비반':'정시대비반','인문논술반':'인문논술반','인문논술반+미니모의고사':'+ 미니모의고사','고2 정규반':'고2 정규반','고1 공통수학1·2':'고1 공통수학1·2'};
+  var CSRC={home:'홈페이지',blog:'블로그',daangn_news:'당근(소식)',naver_place:'네이버 플레이스',youtube:'유튜브',referral_card:'지인 소개'};
+  function clsPrice(c){ var j=c.indexOf('정시대비반')>=0, n=c.indexOf('인문논술반')>=0, m=c.indexOf('인문논술반+미니모의고사')>=0;
+    if(n&&j) return '정시대비반+인문논술반 월 52만 원'; if(n&&m) return '인문논술반+미니모의고사 월 45만 원'; if(n) return '인문논술반 월 28만 원'; return ''; }
+  function loadCls(quiet){
+    if(!KEY) return;
+    return rpc('primek_class_admin_list',{p_key:KEY}).then(function(res){
+      if(!res||!res.ok){ $('clsWrap').style.display='none'; return; }
+      var before=CROWS.filter(function(r){return r.status==='새 신청'}).length, had=CROWS.length>0||$('clsWrap').style.display==='block';
+      CROWS=res.rows||[]; $('clsWrap').style.display='block';
+      var now=CROWS.filter(function(r){return r.status==='새 신청'}).length;
+      if(quiet&&had&&now>before) toast('클래스 새 신청 '+(now-before)+'건이 들어왔습니다');
+      renderCls();
+    }).catch(function(){});
+  }
+  function renderCls(){
+    var nNew=CROWS.filter(function(r){return r.status==='새 신청'}).length;
+    $('clsCnt').textContent='전체 '+CROWS.length+'건'+(nNew?' · 새 신청 '+nNew+'건':'');
+    var rows=CROWS.slice().sort(function(a,b){ var o=CLS_ST.indexOf(a.status)-CLS_ST.indexOf(b.status); return o||new Date(b.submitted_at)-new Date(a.submitted_at); });
+    $('clsList').innerHTML = rows.length ? rows.map(clsItem).join('') : '<div class="empty">아직 들어온 클래스 신청이 없습니다.</div>';
+  }
+  function clsItem(r){
+    var c=r.classes||[], pr=clsPrice(c), src=r.source&&r.source!=='web'?' · 경로 '+esc(CSRC[r.source]||r.source):'';
+    return '<div class="item s-'+(STC[r.status]||'')+'">'+
+      '<div class="top"><div><div class="nm">'+esc(r.student_name)+'<small>'+esc(r.grade)+' · '+esc(r.school)+'</small></div>'+
+      '<div class="meta">'+fmtTime(r.submitted_at)+' · '+ago(r.submitted_at)+(r.submit_count>1?' · 다시 보냄('+r.submit_count+'번째)':'')+src+'</div></div>'+
+      '<span class="badge b-'+(STC[r.status]||'cancel')+'">'+esc(r.status)+'</span></div>'+
+      '<div class="pg">'+c.map(function(x){return '<span class="sci">'+esc(CLS_SHORT[x]||x)+'</span>'}).join('')+(pr?'<span class="mr">'+esc(pr)+'</span>':'')+'<span class="rel">'+(r.relation==='재원생'?'재원생':'처음')+'</span></div>'+
+      '<div class="kv"><span>학부모</span><b>'+(r.parent_name?esc(r.parent_name)+' · ':'')+'<a href="tel:'+esc(r.parent_phone)+'">'+fmtPhone(r.parent_phone)+'</a></b></div>'+
+      (r.student_phone?'<div class="kv"><span>학생</span><b><a href="tel:'+esc(r.student_phone)+'">'+fmtPhone(r.student_phone)+'</a></b></div>':'')+
+      (r.contact_time?'<div class="kv"><span>상담 시간</span><b>'+esc(r.contact_time)+'</b></div>':'')+
+      (r.question?'<div class="qa">'+esc(r.question)+'</div>':'')+
+      (r.admin_memo?'<div class="memo">메모 · '+esc(r.admin_memo)+'</div>':'')+
+      '<div class="acts"><a class="call" href="tel:'+esc(r.parent_phone)+'">전화</a><button data-cact="sms" data-id="'+r.id+'">문자</button><button data-cact="memo" data-id="'+r.id+'">메모</button></div>'+
+      '<div class="seg">'+CLS_ST.map(function(s){return '<button class="'+(r.status===s?'on':'')+'" data-cact="st" data-id="'+r.id+'" data-st="'+s+'">'+s+'</button>'}).join('')+'</div>'+
+    '</div>';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-cact]'); if(!b) return;
+    var id=Number(b.dataset.id), r=null; for(var i=0;i<CROWS.length;i++) if(CROWS[i].id===id) r=CROWS[i];
+    if(!r) return; var act=b.dataset.cact;
+    if(act==='sms'){
+      var msg='안녕하세요, 프라임K수학 김범수 원장입니다. '+r.student_name+' 학생 2027 겨울 클래스('+(r.classes||[]).join(', ')+') 신청서 잘 받았습니다. 상담 일정 잡으려고 연락드립니다.';
+      copy(msg,'문안 복사 → 문자앱'); var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+      setTimeout(function(){ location.href='sms:'+r.parent_phone+(ios?'&':'?')+'body='+encodeURIComponent(msg); },300); return;
+    }
+    var p=null;
+    if(act==='memo'){ var m=window.prompt('상담 메모(300자까지)', r.admin_memo||''); if(m===null) return; p={p_status:null,p_memo:m}; }
+    if(act==='st'){ if(r.status===b.dataset.st) return; p={p_status:b.dataset.st,p_memo:null}; }
+    if(!p||BUSY) return; BUSY=true;
+    rpc('primek_class_admin_update',{p_key:KEY,p_id:r.id,p_status:p.p_status,p_memo:p.p_memo}).then(function(res){
+      BUSY=false;
+      if(res&&res.ok){ if(p.p_status) r.status=p.p_status; if(p.p_memo!==null) r.admin_memo=p.p_memo.trim()||null; renderCls(); toast(r.student_name+' · '+(p.p_status||'메모 저장')); }
+      else if(res&&(res.error==='auth'||res.error==='locked')) load();
+      else toast('저장하지 못했습니다 ('+((res&&res.error)||'오류')+')');
+    }).catch(function(){ BUSY=false; toast('인터넷 연결을 확인해 주세요'); });
+  });
 
   // 화면이 켜져 있으면 1분마다 새 신청 확인(메모 쓰는 중에는 건너뜀)
   setInterval(function(){
