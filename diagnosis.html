@@ -131,6 +131,7 @@
         <button type="button" class="pill" data-v="당근">당근</button>
         <button type="button" class="pill" data-v="네이버 플레이스">네이버 플레이스</button>
         <button type="button" class="pill" data-v="유튜브">유튜브</button>
+        <button type="button" class="pill" data-v="인스타·쓰레드">인스타·쓰레드</button>
         <button type="button" class="pill" data-v="기타">기타</button>
       </div>
       <div class="field" id="refWrap" style="display:none">
@@ -202,7 +203,7 @@
   // 유입 경로 자동 인식 (블로그·당근·소개 카드 링크의 utm_source)
   try{
     var utm=new URLSearchParams(location.search).get('utm_source')||'';
-    var map={blog:'블로그·검색',daangn:'당근',daangn_ad:'당근',daangn_news:'당근',daangn_profile:'당근',referral_card:'지인 소개',naver_place:'네이버 플레이스',place:'네이버 플레이스',youtube:'유튜브'};
+    var map={blog:'블로그·검색',daangn:'당근',daangn_ad:'당근',daangn_news:'당근',daangn_profile:'당근',referral_card:'지인 소개',naver_place:'네이버 플레이스',place:'네이버 플레이스',youtube:'유튜브',instagram:'인스타·쓰레드',threads:'인스타·쓰레드'};
     var ch={daangn_ad:'광고',daangn_news:'소식',daangn_profile:'프로필'};
     if(map[utm]){
       state.ch=ch[utm]||'';
