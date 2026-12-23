@@ -170,6 +170,7 @@
     '기타':'학년·상황에 맞는 진단을 안내드립니다. 편하게 문의 주세요.'
   };
   var PROGS={
+    chagun:{name:'차근차근 대비반(1/8 개강)',grade:'중3(예비고1)',html:'<b>차근차근 대비반</b>예비고1 · 중등 수학 50~80점대 · 1월 8일(금) 개강 · 월수금 오전 10시 30분~12시 · 10회 36만 원 · 정원 5명 · K선생 자체교재'},
     go2:{name:'고2 정규반(대수·확률과 통계)',grade:'고1(예비고2)',html:'<b>고2 정규반 · 대수·확률과 통계</b>예비고2 · 12월 말 개강 · 1월 합류 가능 · 월 36만 원 · 원장 직강 개별 진도'},
     go1:{name:'고1 공통수학1·2 정복하기',grade:'중3(예비고1)',html:'<b>고1 공통수학1·2 정복하기</b>예비고1 · 12월 말 개강 · 1월 합류 가능 · 월 36만 원 · 원장 직강 개별 진도'},
     suneung:{name:'고3 수능대비반',grade:'고2(예비고3)',html:'<b>고3 수능대비반</b>예비고3 · 2028 수능 수학(대수·미적분Ⅰ·확률과 통계) · 12월 말 개강 · 1월 합류 가능 · 월 39만 원'},
@@ -218,6 +219,7 @@
       state.prog=pr.name;
       var pb=document.getElementById('progBox'); pb.innerHTML=pr.html; pb.classList.add('show');
       document.querySelectorAll('#gradePills .pill').forEach(function(p){ if(p.dataset.v===pr.grade){ p.click(); } });
+      if(pk==='chagun') document.getElementById('offerBox').classList.remove('show');
     }
   }catch(e){}
 
