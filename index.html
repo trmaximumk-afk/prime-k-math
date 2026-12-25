@@ -89,6 +89,18 @@
   .ol-title{display:block;margin:8px 0 8px;font-size:29px;line-height:1.25;font-weight:900;letter-spacing:-.8px}
   .ol-sub{display:block;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.9)}
   .ol-cta{margin-top:auto;display:inline-flex;gap:8px;background:#ffd23f;color:#16294d;font-weight:900;font-size:15.5px;padding:12px 18px;border-radius:11px}.ol-nonsul .ol-cta{background:#fff;color:#05424a}
+  /* 세특검색기 한 칸: 두 갈래(세특 주제 검색 · 진학 설계 리포트) */
+  .ol-setech{display:grid;grid-template-columns:1fr 1fr;max-width:980px;margin:0 auto 22px;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 18px 48px rgba(13,27,46,.24)}
+  .ol-setech a{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:296px;padding:26px 28px;overflow:hidden;text-decoration:none}.ol-setech .ol-sub{margin-bottom:16px}
+  .st-find{background:#efffcd;color:#2e2633}.st-plan{background:#99173c;color:#fff}
+  .ol-setech a>span{position:relative;z-index:1}
+  .ol-setech .ol-top{color:#99173c}.ol-setech .st-plan .ol-top{color:#efffcd}
+  .ol-setech .ol-title{font-size:27px}
+  .ol-setech .ol-sub{color:#4d4453}.ol-setech .st-plan .ol-sub{color:rgba(255,255,255,.92)}
+  .ol-setech .ol-cta{background:#2e2633;color:#fff}.ol-setech .st-plan .ol-cta{background:#efffcd;color:#2e2633}
+  .ol-setech img{position:absolute;right:0;top:0;height:100%;width:44%;object-fit:cover}
+  .st-find img{mix-blend-mode:multiply}.ol-setech img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+  @media (max-width:720px){.ol-setech{grid-template-columns:1fr;margin-bottom:16px;border-radius:18px}.ol-setech a{min-height:0;padding:22px 20px 20px}.ol-setech .ol-title{font-size:24px}}
   @media (max-width:720px){.online-pair{grid-template-columns:1fr;gap:12px;margin-bottom:16px}.ol-card{min-height:0;padding:22px 20px 20px;border-radius:18px}.ol-title{font-size:25px}.ol-sub{font-size:14px;margin-bottom:16px}.ol-card img{height:52%;right:-14px}}
   .mega-banner{
     position:relative;display:block;width:100%;max-width:980px;margin:0 auto 22px;
@@ -1354,6 +1366,23 @@
         <span class="ol-title">손으로 쓴 답안<br>찍어서 첨삭받기</span>
         <span class="ol-sub">22개 대학 기출 317세트<br>첨삭은 하루 4번 진행<br>1개월 19,800원부터</span>
         <span class="ol-cta">논술 첨삭 보기 →</span>
+      </a>
+    </div>
+    <!-- 세특검색기(2026-12-25 새 디자인): 두 갈래를 같은 크기로 -->
+    <div class="ol-setech" id="setech">
+      <a href="https://maximumk.co.kr/search?utm_source=primek_home" class="st-find" aria-label="세특 주제 검색하러 가기">
+        <img src="online/setech_find.webp" width="430" height="540" alt="" loading="lazy">
+        <span class="ol-top">맥시멈K 세특검색기</span>
+        <span class="ol-title">세특 주제는<br>배운 단원 이름부터</span>
+        <span class="ol-sub">2022 개정 과목 159개<br>탐구 주제 65,000개 이상<br>키워드 검색 무료</span>
+        <span class="ol-cta">주제 검색하기 →</span>
+      </a>
+      <a href="https://maximumk.co.kr/package?utm_source=primek_home" class="st-plan" aria-label="진학 설계 리포트 보러 가기">
+        <img src="online/setech_plan.webp" width="430" height="540" alt="" loading="lazy">
+        <span class="ol-top">진학 설계 리포트</span>
+        <span class="ol-title">가고 싶은 학과가<br>아직 없다면</span>
+        <span class="ol-sub">추천 학과 5곳과 학기별 할 일<br>생활기록부 제출 없이 신청<br>베이직 39,000원</span>
+        <span class="ol-cta">리포트 샘플 보기 →</span>
       </a>
     </div>
     <script>document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()<new Date(e.dataset.until))e.innerHTML=e.dataset.special})</script>
