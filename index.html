@@ -82,13 +82,13 @@
   .online-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:980px;margin:0 auto 22px;scroll-margin-top:130px}
   .ol-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:330px;padding:28px 28px 26px;border-radius:22px;overflow:hidden;text-align:left;text-decoration:none;color:#fff;box-shadow:0 18px 48px rgba(13,27,46,.24);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
   .ol-card:hover{transform:translateY(-3px);box-shadow:0 24px 56px rgba(13,27,46,.32)}
-  .ol-mock{background:linear-gradient(150deg,#16294d,#1d4fc4)}.ol-nonsul{background:linear-gradient(150deg,#05424a,#0a8691)}
-  .ol-card img{position:absolute;right:-8px;bottom:0;height:62%;width:auto}
+  .ol-mock{background:#0a1931}.ol-nonsul{background:#fefffa;color:#2f3035;border:1px solid #dfe5e8}
+  .ol-card img{position:absolute;right:-46px;bottom:0;height:100%;width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 44%);mask-image:linear-gradient(90deg,transparent 4%,#000 44%)}
   .ol-card>span{position:relative;z-index:1}
-  .ol-top{font-size:14px;font-weight:800;color:#ffd23f}.ol-nonsul .ol-top{color:#fde68a}
+  .ol-top{font-size:14px;font-weight:800;color:#ffc947}.ol-nonsul .ol-top{color:#054861}
   .ol-title{display:block;margin:8px 0 8px;font-size:29px;line-height:1.25;font-weight:900;letter-spacing:-.8px}
-  .ol-sub{display:block;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.9)}
-  .ol-cta{margin-top:auto;display:inline-flex;gap:8px;background:#ffd23f;color:#16294d;font-weight:900;font-size:15.5px;padding:12px 18px;border-radius:11px}.ol-nonsul .ol-cta{background:#fff;color:#05424a}
+  .ol-sub{display:block;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.9)}.ol-nonsul .ol-sub{color:#404147}
+  .ol-cta{margin-top:auto;display:inline-flex;gap:8px;background:#ffc947;color:#0a1931;font-weight:900;font-size:15.5px;padding:12px 18px;border-radius:11px}.ol-nonsul .ol-cta{background:#054861;color:#fff}
   /* 세특검색기 한 칸: 두 갈래(세특 주제 검색 · 진학 설계 리포트) */
   .ol-setech{display:grid;grid-template-columns:1fr 1fr;max-width:980px;margin:0 auto 22px;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 18px 48px rgba(13,27,46,.24)}
   .ol-setech a{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:296px;padding:26px 28px;overflow:hidden;text-decoration:none}.ol-setech .ol-sub{margin-bottom:16px}
@@ -101,7 +101,7 @@
   .ol-setech img{position:absolute;right:0;top:0;height:100%;width:44%;object-fit:cover}
   .st-find img{mix-blend-mode:multiply}.ol-setech img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
   @media (max-width:720px){.ol-setech{grid-template-columns:1fr;margin-bottom:16px;border-radius:18px}.ol-setech a{min-height:0;padding:22px 20px 20px}.ol-setech .ol-title{font-size:24px}}
-  @media (max-width:720px){.online-pair{grid-template-columns:1fr;gap:12px;margin-bottom:16px}.ol-card{min-height:0;padding:22px 20px 20px;border-radius:18px}.ol-title{font-size:25px}.ol-sub{font-size:14px;margin-bottom:16px}.ol-card img{height:52%;right:-14px}}
+  @media (max-width:720px){.online-pair{grid-template-columns:1fr;gap:12px;margin-bottom:16px}.ol-card{min-height:0;padding:22px 20px 20px;border-radius:18px}.ol-title{font-size:25px}.ol-sub{font-size:14px;margin-bottom:16px}.ol-card img{height:66%;right:-44px}}
   .mega-banner{
     position:relative;display:block;width:100%;max-width:980px;margin:0 auto 22px;
     padding:30px 34px 28px;text-align:left;text-decoration:none;color:#fff;
@@ -1354,14 +1354,14 @@
     <!-- 온라인 모의고사·인문논술 첨삭: data-until이 지나면 특전 문구가 저절로 평소 문구로 돌아간다 -->
     <div class="online-pair" id="online">
       <a href="https://maximumk.co.kr/mock?utm_source=primek_home" class="ol-card ol-mock" aria-label="맥시멈K 모의고사 보러 가기">
-        <img src="online/mock_k.webp" width="408" height="520" alt="">
+        <img src="online/mock_k2.webp" width="900" height="844" alt="">
         <span class="ol-top" data-until="2027-01-01T00:00:00+09:00" data-special="12월 31일(목)까지 첫 회 특전">집에서 보는 온라인 모의고사</span>
         <span class="ol-title" data-until="2027-01-01T00:00:00+09:00" data-special="1회 신청하면<br>1·2·3회 시험지까지">일요일 10시 15분<br>수능 순서 그대로</span>
         <span class="ol-sub">전 문항 자체 제작<br>시험지는 우편으로, 채점은 사진으로<br>문항별 해설강의 · 1회권 9,900원</span>
         <span class="ol-cta">모의고사 신청 →</span>
       </a>
       <a href="https://maximumk.co.kr/nonsul?utm_source=primek_home" class="ol-card ol-nonsul" aria-label="맥시멈K 인문논술 첨삭 보러 가기">
-        <img src="online/nonsul_j.webp" width="452" height="520" alt="">
+        <img src="online/nonsul_j2.webp" width="900" height="844" alt="">
         <span class="ol-top">인문논술 답안 첨삭</span>
         <span class="ol-title">손으로 쓴 답안<br>찍어서 첨삭받기</span>
         <span class="ol-sub">22개 대학 기출 317세트<br>첨삭은 하루 4번 진행<br>1개월 19,800원부터</span>
